@@ -25,7 +25,22 @@ app.post('/subscribe', (req, res) => {
         res.status(201).json({ message: "Subscribed successfully!", id: this.lastID });
     });
 });
+// Add this block to your server.js
 
+// Root route handler to confirm the server is running
+app.get('/', (req, res) => {
+    res.json({ 
+        message: "✅ Backend server is running!",
+        status: "ok",
+        documentation: "This is a backend API for the myTunes app. It is not meant to be visited directly in a browser." 
+    });
+});
+
+// This line should be after the new block
 app.listen(PORT, () => {
     console.log(`✅ Backend server is running on http://localhost:${PORT}`);
+});
+app.listen(PORT, () => {
+    console.log(`✅ Backend server is running on http://localhost:${PORT}`);
+
 });
